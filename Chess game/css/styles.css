@@ -1,0 +1,56 @@
+body {
+    background-color: #1b1917;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.chess-board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 1/1;
+    border: 4px solid #4b4847;
+    border-radius: 4px;
+}
+
+.square {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.square-light { background-color: #ebecd0; }
+.square-dark { background-color: #779556; }
+
+.piece {
+    width: 90%;
+    height: 90%;
+    background-size: cover;
+    background-position: center;
+    z-index: 10;
+}
+
+@keyframes slide-piece {
+    0% { transform: translate(var(--dx), var(--dy)); z-index: 50; }
+    100% { transform: translate(0, 0); z-index: 50; }
+}
+.sliding {
+    animation: slide-piece 0.2s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+.highlight {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(255, 255, 51, 0.4);
+    z-index: 5;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #262421; }
+::-webkit-scrollbar-thumb { background: #4b4847; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #5c5957; }
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
